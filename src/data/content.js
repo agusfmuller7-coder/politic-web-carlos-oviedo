@@ -82,7 +82,6 @@ export const hechos = [
     imgDespues: sanMartinDespues,
     resumen: "8 cuadras de asfalto nuevo con cordón cuneta, desagües pluviales y señalización vial completa.",
     detalle: "La obra benefició a más de 600 familias del barrio San Martín. Se ejecutó en 90 días con mano de obra local, generando 45 puestos de trabajo directos. Incluyó la instalación de 32 luminarias LED y la construcción de 4 rampas de accesibilidad.",
-    inversion: "$85.000.000",
   },
   {
     id: 2,
@@ -96,7 +95,6 @@ export const hechos = [
     imgDespues: null,
     resumen: "Nuevo centro de atención primaria con consultorios, laboratorio y farmacia municipal.",
     detalle: "Un edificio de 420 m² que atiende a 12.000 vecinos de la zona norte. Cuenta con 6 consultorios, sala de emergencias, laboratorio de análisis clínicos, farmacia con medicamentos gratuitos y ambulancia propia. Funciona de lunes a sábado con guardias rotativas.",
-    inversion: "$210.000.000",
   },
   {
     id: 3,
@@ -110,7 +108,6 @@ export const hechos = [
     imgDespues: null,
     resumen: "Espacio de formación tecnológica con aulas equipadas, fibra óptica y programas de capacitación.",
     detalle: "120 computadoras nuevas, conexión de fibra óptica simétrica y un programa de alfabetización digital que ya capacitó a 800 adultos mayores. Se dictan cursos de programación, diseño gráfico y marketing digital con certificación oficial.",
-    inversion: "$150.000.000",
   },
   {
     id: 4,
@@ -124,7 +121,6 @@ export const hechos = [
     imgDespues: null,
     resumen: "Paseo costanero de 2,5 km con bicisenda, iluminación y espacios gastronómicos.",
     detalle: "Un proyecto que va a transformar la ribera sur en el nuevo punto de encuentro de la ciudad. Incluye bicisenda de doble mano, 3 paradores gastronómicos, anfiteatro al aire libre para 500 personas, juegos infantiles inclusivos y estacionamiento para 200 vehículos.",
-    inversion: "$340.000.000",
   },
   {
     id: 5,
@@ -138,7 +134,6 @@ export const hechos = [
     imgDespues: null,
     resumen: "Extensión de la red cloacal a 14 manzanas que carecían del servicio desde hace 20 años.",
     detalle: "Una deuda histórica saldada. Se tendieron 4.200 metros lineales de cañería, se conectaron 380 viviendas y se construyó una estación de bombeo. La obra mejoró las condiciones sanitarias de más de 1.500 personas y eliminó los pozos ciegos del barrio.",
-    inversion: "$120.000.000",
   },
   {
     id: 6,
@@ -152,7 +147,6 @@ export const hechos = [
     imgDespues: null,
     resumen: "Plan de primer empleo formal con pasantías en empresas locales y formación en oficios.",
     detalle: "Ya participaron 450 jóvenes de entre 18 y 25 años. El programa articula con 35 empresas y comercios de la ciudad que ofrecen pasantías rentadas de 6 meses. Incluye talleres de carpintería, electricidad, gastronomía y programación. El 72% de los egresados consiguió empleo formal.",
-    inversion: "$65.000.000",
   },
 ];
 

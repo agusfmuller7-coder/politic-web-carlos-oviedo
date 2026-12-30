@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, X, MapPin, Calendar, DollarSign, Image as ImageIcon } from "lucide-react";
+import { ChevronLeft, ChevronRight, X, MapPin, Calendar, Image as ImageIcon } from "lucide-react";
 import { hechos } from "../data/content";
 import BeforeAfterSlider from "./BeforeAfterSlider";
 
@@ -58,9 +58,6 @@ function HechoModal({ hecho, onClose }) {
           </span>
           <span className="flex items-center gap-1.5">
             <Calendar size={14} className="text-accent" /> {hecho.fecha}
-          </span>
-          <span className="flex items-center gap-1.5">
-            <DollarSign size={14} className="text-accent" /> {hecho.inversion}
           </span>
         </div>
 
@@ -205,7 +202,7 @@ export default function Hechos() {
               Hechos que hablan
             </h2>
             <p className="text-stone-600 mt-4 max-w-xl">
-              No prometemos: mostramos. Cada obra tiene nombre, barrio, fecha e inversión. Arrastrá para recorrerlas.
+              No prometemos: mostramos. Cada obra tiene nombre, barrio y fecha. Arrastrá para recorrerlas.
             </p>
           </div>
 
