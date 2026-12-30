@@ -52,7 +52,7 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-dark border-t border-white/5">
+    <footer className="bg-gradient-to-r from-dark via-dark-lighter to-dark border-t border-white/5">
       <div className="max-w-6xl mx-auto px-6 py-16">
         <div className="grid md:grid-cols-3 gap-12 md:gap-8">
           <div>

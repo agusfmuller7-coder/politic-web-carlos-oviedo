@@ -1,9 +1,43 @@
+import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Users } from "lucide-react";
 import { siteConfig } from "../data/content";
 import heroPhoto from "../assets/carlos-hero.jpg";
 
+function useParallax(intensity = 0.15) {
+  const [offset, setOffset] = useState(0);
+  const rafRef = useRef(null);
+  const enabledRef = useRef(true);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) {
+      enabledRef.current = false;
+      return;
+    }
+    const isMobile = window.innerWidth < 768;
+    const factor = isMobile ? intensity * 0.4 : intensity;
+
+    const onScroll = () => {
+      if (rafRef.current) return;
+      rafRef.current = requestAnimationFrame(() => {
+        setOffset(window.scrollY * factor);
+        rafRef.current = null;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, [intensity]);
+
+  return enabledRef.current ? offset : 0;
+}
+
 export default function Hero() {
+  const parallaxOffset = useParallax(0.35);
+
   return (
     <section id="inicio" className="relative bg-dark overflow-hidden">
       <div className="relative grid md:grid-cols-[20%_80%] min-h-[640px] md:min-h-[94vh]">
@@ -62,16 +96,19 @@ export default function Hero() {
         </div>
 
         {/* Columna de foto */}
-        <div className="relative order-1 md:order-2 h-[55vh] md:h-auto">
+        <div className="relative order-1 md:order-2 h-[55vh] md:h-auto overflow-hidden">
           <motion.img
-            initial={{ opacity: 0, scale: 1.04 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, scale: 1.18 }}
+            animate={{ opacity: 1, scale: 1.12 }}
             transition={{ duration: 0.9 }}
             src={heroPhoto}
             alt={`${siteConfig.nombre}, ${siteConfig.cargo} de ${siteConfig.localidad}, saludando a un vecino`}
             fetchPriority="high"
-            className="absolute inset-0 w-full h-full object-cover"
-            style={{ objectPosition: "50% 38%" }}
+            className="absolute inset-0 w-full h-full object-cover will-change-transform"
+            style={{
+              objectPosition: "50% 38%",
+              transform: `translateY(${parallaxOffset}px) scale(1.12)`,
+            }}
           />
 
           {/* Degradado que funde la foto con el panel de texto (solo desktop) */}

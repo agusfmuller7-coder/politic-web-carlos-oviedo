@@ -1,0 +1,8 @@
+<svg width="640" height="480" viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="480" fill="#5b6066"/>
+  <rect y="280" width="640" height="200" fill="#3f4348"/>
+  <rect x="0" y="370" width="640" height="8" fill="#f2e9d8" opacity="0.8"/>
+  <rect x="0" y="200" width="640" height="80" fill="#4a7a5a"/>
+  <text x="320" y="240" font-family="sans-serif" font-size="28" fill="#ffffff" text-anchor="middle" font-weight="600">DESPUÉS</text>
+  <text x="320" y="340" font-family="sans-serif" font-size="14" fill="#dce0e3" text-anchor="middle">Asfalto nuevo — Barrio San Martín</text>
+</svg>

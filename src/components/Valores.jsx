@@ -29,7 +29,7 @@ export default function Valores() {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-[180px]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-auto md:auto-rows-[180px]">
           {valores.map((v, i) => {
             const Icon = iconMap[v.icono];
             return (

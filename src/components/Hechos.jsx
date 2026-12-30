@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, X, MapPin, Calendar, DollarSign, Image as ImageIcon } from "lucide-react";
 import { hechos } from "../data/content";
+import BeforeAfterSlider from "./BeforeAfterSlider";
 
 function HechoModal({ hecho, onClose }) {
   useEffect(() => {
@@ -63,9 +64,19 @@ function HechoModal({ hecho, onClose }) {
           </span>
         </div>
 
-        <div className="w-full h-48 rounded-xl bg-stone-100 border border-stone-200 flex items-center justify-center mb-6">
-          <span className="text-stone-500 text-sm">Foto de la obra</span>
-        </div>
+        {hecho.imgAntes && hecho.imgDespues ? (
+          <div className="mb-6">
+            <BeforeAfterSlider
+              imgAntes={hecho.imgAntes}
+              imgDespues={hecho.imgDespues}
+              alt={hecho.titulo}
+            />
+          </div>
+        ) : (
+          <div className="w-full h-48 rounded-xl bg-stone-100 border border-stone-200 flex items-center justify-center mb-6">
+            <span className="text-stone-500 text-sm">Foto de la obra</span>
+          </div>
+        )}
 
         <p className="text-stone-700 leading-relaxed">{hecho.detalle}</p>
       </motion.div>
@@ -236,9 +247,20 @@ export default function Hechos() {
               onClick={(e) => handleCardClick(e, h)}
               className="group text-left snap-start shrink-0 w-[280px] md:w-[320px] bg-stone-50 border border-stone-200/60 rounded-2xl p-6 hover:border-accent/40 hover:shadow-lg hover:shadow-black/5 transition-all cursor-pointer"
             >
-              <div className="w-full h-36 rounded-xl bg-stone-100 flex items-center justify-center mb-4 pointer-events-none">
-                <ImageIcon size={28} strokeWidth={1.3} className="text-stone-400" />
-              </div>
+              {h.imgAntes && h.imgDespues ? (
+                <div className="mb-4 pointer-events-none">
+                  <div className="relative w-full h-36 rounded-xl overflow-hidden">
+                    <img src={h.imgDespues} alt={h.titulo} className="w-full h-full object-cover" />
+                    <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-ink/60 text-white text-[10px] font-semibold uppercase tracking-wider">
+                      Antes / Después
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <div className="w-full h-36 rounded-xl bg-stone-100 flex items-center justify-center mb-4 pointer-events-none">
+                  <ImageIcon size={28} strokeWidth={1.3} className="text-stone-400" />
+                </div>
+              )}
               <span className="text-accent text-xs font-semibold uppercase tracking-wider pointer-events-none">
                 {h.categoria}
               </span>
