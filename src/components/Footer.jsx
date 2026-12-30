@@ -47,7 +47,6 @@ const footerLinks = [
   { label: "Valores", href: "#valores" },
   { label: "Hechos", href: "#hechos" },
   { label: "Propuestas", href: "#propuestas" },
-  { label: "Participá", href: "#participa" },
 ];
 
 export default function Footer() {

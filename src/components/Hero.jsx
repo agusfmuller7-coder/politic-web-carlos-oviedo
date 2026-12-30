@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { siteConfig } from "../data/content";
 import heroPhoto from "../assets/carlos-hero.jpg";
 
@@ -83,13 +83,6 @@ export default function Hero() {
               >
                 Ver hechos
                 <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-              </a>
-              <a
-                href="#participa"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-white/15 text-white rounded-xl hover:bg-white/5 transition-all"
-              >
-                <Users size={16} />
-                Sumarme
               </a>
             </motion.div>
           </div>

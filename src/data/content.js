@@ -269,19 +269,6 @@ export const propuestas = [
   },
 ];
 
-export const barrios = [
-  "San Martín",
-  "Los Álamos",
-  "Centro",
-  "Belgrano",
-  "Ribera Sur",
-  "Los Paraísos",
-  "Villa Nueva",
-  "Las Acacias",
-  "Alberdi",
-  "Sarmiento",
-];
-
 export const redesSociales = [
   { nombre: "Instagram", url: "#", icono: "Instagram" },
   { nombre: "Facebook", url: "#", icono: "Facebook" },
