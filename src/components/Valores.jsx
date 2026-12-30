@@ -1,14 +1,97 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import {
+  motion,
+  useMotionValue,
+  useTransform,
+  useSpring,
+  useMotionTemplate,
+} from "framer-motion";
 import { Eye, Heart, Zap, Users, Leaf } from "lucide-react";
 import { valores } from "../data/content";
 
 const iconMap = { Eye, Heart, Zap, Users, Leaf };
 
-const sizeClasses = {
-  grande: "md:col-span-2 md:row-span-2",
-  mediano: "md:col-span-1 md:row-span-2",
-  pequeño: "md:col-span-1 md:row-span-1",
-};
+function ValorCard({ valor, index, isLast }) {
+  const Icon = iconMap[valor.icono];
+  const cardRef = useRef(null);
+
+  const mouseX = useMotionValue(0.5);
+  const mouseY = useMotionValue(0.5);
+
+  const rotateX = useSpring(useTransform(mouseY, [0, 1], [7, -7]), {
+    stiffness: 250,
+    damping: 25,
+  });
+  const rotateY = useSpring(useTransform(mouseX, [0, 1], [-7, 7]), {
+    stiffness: 250,
+    damping: 25,
+  });
+
+  const spotlightX = useTransform(mouseX, (v) => `${v * 100}%`);
+  const spotlightY = useTransform(mouseY, (v) => `${v * 100}%`);
+  const spotlightBg = useMotionTemplate`radial-gradient(260px circle at ${spotlightX} ${spotlightY}, rgba(209,72,58,0.14), transparent 72%)`;
+
+  const handleMouseMove = (e) => {
+    const rect = cardRef.current.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width);
+    mouseY.set((e.clientY - rect.top) / rect.height);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0.5);
+    mouseY.set(0.5);
+  };
+
+  return (
+    <motion.div
+      ref={cardRef}
+      initial={{ opacity: 0, y: 36 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{ rotateX, rotateY, transformPerspective: 900 }}
+      className={`group relative flex flex-col h-full min-h-[270px] lg:min-h-[300px] rounded-2xl bg-stone-50 border border-stone-200/60 p-7 overflow-hidden cursor-default shadow-sm hover:shadow-xl hover:shadow-black/5 hover:border-accent/30 transition-[box-shadow,border-color] duration-300 ${
+        isLast ? "sm:col-span-2 lg:col-span-1" : ""
+      }`}
+    >
+      {/* Spotlight que sigue al cursor */}
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        style={{ background: spotlightBg }}
+      />
+
+      {/* Número editorial */}
+      <span className="absolute top-5 right-6 font-[Fraunces] italic text-3xl text-stone-200 group-hover:text-accent/25 transition-colors duration-300 select-none">
+        {String(index + 1).padStart(2, "0")}
+      </span>
+
+      <div className="relative z-10 flex flex-col h-full">
+        <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent group-hover:scale-110 transition-all duration-300 ease-out">
+          {Icon && (
+            <Icon
+              size={22}
+              className="text-accent group-hover:text-light transition-colors duration-300"
+            />
+          )}
+        </div>
+
+        <h3 className="font-[Fraunces] text-xl font-bold text-ink mb-2.5 leading-snug">
+          {valor.titulo}
+        </h3>
+
+        <p className="text-stone-500 text-sm leading-relaxed flex-1">
+          {valor.descripcion}
+        </p>
+      </div>
+
+      {/* Línea de acento que se dibuja al hacer hover */}
+      <span className="absolute bottom-0 left-0 h-[3px] w-0 bg-accent group-hover:w-full transition-all duration-500 ease-out" />
+    </motion.div>
+  );
+}
 
 export default function Valores() {
   return (
@@ -29,34 +112,15 @@ export default function Valores() {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-auto md:auto-rows-[180px]">
-          {valores.map((v, i) => {
-            const Icon = iconMap[v.icono];
-            return (
-              <motion.div
-                key={v.id}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
-                whileHover={{ y: -4, transition: { duration: 0.25 } }}
-                className={`group relative overflow-hidden rounded-2xl bg-stone-50 border border-stone-200/60 p-6 md:p-8 cursor-default shadow-sm hover:shadow-xl hover:shadow-black/5 transition-shadow ${sizeClasses[v.tamaño]}`}
-              >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500" />
-                <div className="relative z-10 h-full flex flex-col">
-                  <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
-                    {Icon && <Icon size={20} className="text-accent" />}
-                  </div>
-                  <h3 className="font-[Fraunces] text-xl font-bold text-ink mb-2">
-                    {v.titulo}
-                  </h3>
-                  <p className="text-stone-500 text-sm leading-relaxed flex-1">
-                    {v.descripcion}
-                  </p>
-                </div>
-              </motion.div>
-            );
-          })}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          {valores.map((v, i) => (
+            <ValorCard
+              key={v.id}
+              valor={v}
+              index={i}
+              isLast={i === valores.length - 1}
+            />
+          ))}
         </div>
       </div>
     </section>

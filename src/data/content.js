@@ -42,35 +42,30 @@ export const valores = [
     titulo: "Transparencia real",
     descripcion: "Publicamos cada peso invertido. Rendiciones mensuales abiertas, licitaciones transmitidas en vivo y un portal de datos que cualquier vecino puede auditar.",
     icono: "Eye",
-    tamaño: "grande",
   },
   {
     id: "cercanía",
     titulo: "Cercanía",
     descripcion: "Recorremos los barrios todas las semanas. No hay escritorio que reemplace escuchar al vecino en la vereda, en la plaza o en la sala del dispensario.",
     icono: "Heart",
-    tamaño: "mediano",
   },
   {
     id: "eficiencia",
     titulo: "Eficiencia",
     descripcion: "Cada obra tiene plazo, presupuesto y responsable. Digitalizamos 85% de los trámites municipales para que el vecino no pierda tiempo.",
     icono: "Zap",
-    tamaño: "mediano",
   },
   {
     id: "inclusion",
     titulo: "Inclusión",
     descripcion: "Programas de empleo joven, talleres de oficios y microcréditos para emprendedores. El crecimiento tiene que llegar a todos los barrios por igual.",
     icono: "Users",
-    tamaño: "pequeño",
   },
   {
     id: "sustentabilidad",
     titulo: "Sustentabilidad",
     descripcion: "Planta de reciclado, luminaria LED en toda la ciudad y forestación con 3.000 árboles nativos. Pensamos en Villa Cura Brochero de las próximas generaciones.",
     icono: "Leaf",
-    tamaño: "pequeño",
   },
 ];
 
