@@ -8,7 +8,6 @@ const links = [
   { label: "Quién es", href: "#quien-es" },
   { label: "Valores", href: "#valores" },
   { label: "Hechos", href: "#hechos" },
-  { label: "Propuestas", href: "#propuestas" },
 ];
 
 export default function Navbar() {

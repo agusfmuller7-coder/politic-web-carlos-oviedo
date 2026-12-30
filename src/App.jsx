@@ -4,7 +4,6 @@ import Bio from "./components/Bio";
 import Valores from "./components/Valores";
 import Hechos from "./components/Hechos";
 import Testimonios from "./components/Testimonios";
-import Propuestas from "./components/Propuestas";
 import Footer from "./components/Footer";
 
 export default function App() {
@@ -16,7 +15,6 @@ export default function App() {
       <Valores />
       <Hechos />
       <Testimonios />
-      <Propuestas />
       <Footer />
     </>
   );

@@ -198,66 +198,6 @@ export const testimonios = [
   },
 ];
 
-export const ejesTematicos = [
-  "Todos",
-  "Infraestructura",
-  "Salud",
-  "Educación",
-  "Turismo/Producción",
-  "Seguridad",
-];
-
-export const propuestas = [
-  {
-    id: 1,
-    eje: "Infraestructura",
-    titulo: "Asfalto para los 5 barrios que faltan",
-    que: "Pavimentar las 42 cuadras de tierra que quedan en Villa Cura Brochero, priorizando las zonas cercanas a escuelas y centros de salud.",
-    impacto: "3.800 vecinos dejan el barro y el polvo. Mejora la circulación del transporte público y bajan los tiempos de respuesta de ambulancias.",
-    plazo: "24 meses",
-  },
-  {
-    id: 2,
-    eje: "Salud",
-    titulo: "Hospital Municipal 24 horas",
-    que: "Ampliar el hospital con un ala de internación de 20 camas, quirófano y terapia intermedia para no depender de traslados a Córdoba capital.",
-    impacto: "Atención de urgencias sin derivaciones. Reducción del 60% en traslados de emergencia.",
-    plazo: "36 meses",
-  },
-  {
-    id: 3,
-    eje: "Educación",
-    titulo: "Becas municipales universitarias",
-    que: "Fondo de 200 becas anuales para estudiantes de Villa Cura Brochero que cursen en universidades públicas, cubriendo transporte y material de estudio.",
-    impacto: "Más pibes y pibas de acá con título universitario. Hoy el 40% deja la carrera por falta de recursos.",
-    plazo: "Inicio inmediato",
-  },
-  {
-    id: 4,
-    eje: "Turismo/Producción",
-    titulo: "Parque Industrial PyME",
-    que: "Habilitar 15 hectáreas con servicios completos (gas, luz trifásica, fibra óptica) y créditos blandos para radicación de nuevas industrias.",
-    impacto: "Generación de 300 puestos de trabajo genuinos. Diversificación productiva y valor agregado local.",
-    plazo: "18 meses",
-  },
-  {
-    id: 5,
-    eje: "Seguridad",
-    titulo: "Centro de Monitoreo Integral",
-    que: "Instalar 120 cámaras de seguridad con reconocimiento de patentes, conectadas a un centro de operaciones municipal activo las 24 horas.",
-    impacto: "Cobertura del 90% de los accesos y puntos críticos. Respuesta coordinada con policía en menos de 5 minutos.",
-    plazo: "12 meses",
-  },
-  {
-    id: 6,
-    eje: "Infraestructura",
-    titulo: "Red de agua potable zona oeste",
-    que: "Extender la red de agua potable a los barrios Los Paraísos y Villa Nueva, que hoy dependen de camiones cisterna.",
-    impacto: "2.100 vecinos acceden a agua segura las 24 horas. Fin de una espera de 15 años.",
-    plazo: "14 meses",
-  },
-];
-
 export const redesSociales = [
   { nombre: "Instagram", url: "#", icono: "Instagram" },
   { nombre: "Facebook", url: "#", icono: "Facebook" },
