@@ -199,8 +199,6 @@ export const testimonios = [
 ];
 
 export const redesSociales = [
-  { nombre: "Instagram", url: "#", icono: "Instagram" },
-  { nombre: "Facebook", url: "#", icono: "Facebook" },
-  { nombre: "Twitter / X", url: "#", icono: "Twitter" },
-  { nombre: "YouTube", url: "#", icono: "Youtube" },
+  { nombre: "Instagram", url: "https://www.instagram.com/carlitos.oviedook/", icono: "Instagram" },
+  { nombre: "Facebook", url: "https://www.facebook.com/CarlitosMOviedo/?locale=es_LA", icono: "Facebook" },
 ];

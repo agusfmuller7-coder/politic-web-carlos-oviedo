@@ -18,27 +18,9 @@ function FacebookIcon(props) {
   );
 }
 
-function TwitterIcon(props) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <path d="M18.9 3H21l-6.7 7.6L22 21h-5.9l-4.6-5.9L5.9 21H3.7l7.1-8.1L2.5 3h6l4.1 5.3L18.9 3zM17.8 19.1h1.2L7.4 4.8H6.1l11.7 14.3z" />
-    </svg>
-  );
-}
-
-function YoutubeIcon(props) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <path d="M22 8.5s-.2-1.5-.8-2.1c-.8-.8-1.6-.8-2-.9C16.6 5.2 12 5.2 12 5.2h0s-4.6 0-7.2.3c-.4 0-1.2.1-2 .9C2.2 7 2 8.5 2 8.5S1.8 10.3 1.8 12v1.8c0 1.8.2 3.5.2 3.5s.2 1.5.8 2.1c.8.8 1.8.8 2.3.9 1.6.2 7 .3 7 .3s4.6 0 7.2-.3c.4 0 1.2-.1 2-.9.6-.6.8-2.1.8-2.1s.2-1.8.2-3.5V12c0-1.8-.2-3.5-.2-3.5zM9.7 15.4V9.2l5.4 3.1-5.4 3.1z" />
-    </svg>
-  );
-}
-
 const iconMap = {
   Instagram: InstagramIcon,
   Facebook: FacebookIcon,
-  Twitter: TwitterIcon,
-  Youtube: YoutubeIcon,
 };
 
 const footerLinks = [
@@ -50,7 +32,7 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-gradient-to-r from-dark via-dark-lighter to-dark border-t border-white/5">
+    <footer className="bg-gradient-to-l from-dark-light to-dark border-t border-white/5">
       <div className="max-w-6xl mx-auto px-6 py-16">
         <div className="grid md:grid-cols-3 gap-12 md:gap-8">
           <div>
@@ -79,7 +61,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-white text-sm mb-4">Seguinos</h4>
+            <h4 className="font-semibold text-white text-sm mb-4">Seguime</h4>
             <div className="flex gap-3">
               {redesSociales.map((r) => {
                 const Icon = iconMap[r.icono];
@@ -100,16 +82,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="mt-12 pt-8 border-t border-white/5 text-center">
           <p className="text-stone-500 text-xs">
             &copy; {new Date().getFullYear()} {siteConfig.nombre}. Todos los derechos reservados.
           </p>
-          <a
-            href="#admin"
-            className="text-stone-600 text-xs hover:text-stone-400 transition-colors"
-          >
-            Panel Admin
-          </a>
         </div>
       </div>
     </footer>
